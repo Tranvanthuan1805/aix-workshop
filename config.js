@@ -1,6 +1,6 @@
 // Sau khi triển khai Apps Script, dán URL Web App (kết thúc bằng /exec) vào đây.
 window.AIX_CONFIG = {
-  SCRIPT_URL: 'DAN_URL_APPS_SCRIPT_VAO_DAY',
+  SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbzrd9UycQNTOyfPvdgNxlAOxs3-7XgKwkSegnuAXt5kQ9PqoraMZVL6kWMgmvGCz_iVxg/exec',
   YOUTUBE_URL: 'https://www.youtube.com/@AIX_V1_2026',
   YOUTUBE_HANDLE: '@AIX_V1_2026',
   GITHUB_URL: 'https://github.com/Tranvanthuan1805',
