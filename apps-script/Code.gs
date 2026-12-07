@@ -68,7 +68,7 @@ function doPost(e) {
     const ghFile = saveImage_(folder, body.githubImage, base + '_github.jpg');
     if (!ytFile || !ghFile) return json_({ error: 'Ảnh minh chứng không hợp lệ, thử chọn lại ảnh.' });
 
-    const follow = checkGithubFollow_(d.github);
+    const follow = d.github ? checkGithubFollow_(d.github) : 'Không nhập';
 
     sheet_().appendRow([
       new Date(),
@@ -119,8 +119,7 @@ function validate_(b) {
   if (!/^[0-9+\s.\-]{8,20}$/.test(d.phone)) return { error: 'Số điện thoại/Zalo chưa đúng.' };
   if (!OCCUPATIONS[d.occupation]) return { error: 'Chọn bạn đang là sinh viên hay đã đi làm.' };
   if (!LEVELS[d.level]) return { error: 'Chọn trình độ lập trình hiện tại.' };
-  if (!d.youtube) return { error: 'Nhập tên tài khoản YouTube bạn dùng để đăng ký kênh.' };
-  if (!/^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,38})$/.test(d.github)) return { error: 'GitHub username chưa đúng.' };
+  if (d.github && !/^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,38})$/.test(d.github)) return { error: 'GitHub username chưa đúng.' };
   // Chống chèn công thức vào Google Sheet
   Object.keys(d).forEach((k) => { if (/^[=+\-@]/.test(d[k]) && k !== 'phone') d[k] = "'" + d[k]; });
   return d;
