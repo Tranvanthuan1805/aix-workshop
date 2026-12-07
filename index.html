@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workshop AIX · Đăng ký</title>
+<meta name="description" content="Workshop miễn phí cộng đồng AIX: dùng Claude tạo giao diện, web, app và dùng Claude, Gemini, ChatGPT tự động hoá công việc. 20:00 Chủ nhật 13/12/2026.">
+<meta property="og:title" content="Workshop AIX — Claude dựng web & app, AI tự động hoá công việc">
+<meta property="og:description" content="20:00 Chủ nhật 13/12/2026 · Online · Miễn phí cho thành viên AIX">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+  VOICE  : năng lượng, rõ ràng, thân thiện — workshop cộng đồng
+  IDEA   : tấm vé sự kiện + phiếu đăng ký 3 bước
+  PICTURE: vé "13.12 · 20:00" cắt răng cưa
+  COLOUR : nền trắng, mực đen ấm, đỏ AIX làm accent
+  TYPE   : Be Vietnam Pro
+*/
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121012);--panel:light-dark(#f5f3f1,#1c191c);--ink:light-dark(#17120f,#f4efeb);--muted:light-dark(#5f5751,#b2a9a3);--line:light-dark(#e3ddd8,#332e32);--red:#ff3d2e;--red-ink:light-dark(#d92414,#ff6a5e);--ok:light-dark(#14804a,#4fd08c);--r:14px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn-red{background:var(--red);color:#fff}.btn-ink{background:var(--ink);color:var(--bg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+
+<style>
+.hero{padding:clamp(28px,5vw,72px) 0 clamp(28px,4vw,56px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px;margin-bottom:22px}
+.mark{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:14px}
+.title{font-size:clamp(32px,4.6vw,52px);font-weight:800;letter-spacing:-.02em}
+.lede{font-size:17px;color:var(--muted);max-width:58ch;margin:18px 0 26px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.seat{font-size:15px;color:var(--muted)}.seat b{color:var(--ink)}
+.ticket{position:relative;background:var(--red);color:#fff;border-radius:22px;padding:28px 28px 24px;box-shadow:0 24px 48px -24px rgba(255,61,46,.55);transform:rotate(-2deg)}
+.ticket::before,.ticket::after{content:'';position:absolute;top:62%;width:30px;height:30px;border-radius:50%;background:var(--bg)}
+.ticket::before{left:-15px}.ticket::after{right:-15px}
+.t-top{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:14px;opacity:.92}
+.t-date{font-size:clamp(64px,9vw,104px);font-weight:800;line-height:.95;letter-spacing:-.04em;margin:18px 0 4px}
+.t-time{font-size:clamp(22px,2.6vw,30px);font-weight:800}
+.t-cut{border-top:2px dashed rgba(255,255,255,.55);margin:26px 0 16px}
+.t-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;font-size:14px;font-weight:500}
+@media(max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}.ticket{max-width:460px;transform:rotate(-1.5deg)}}
+</style>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="brand"><span class="mark">AIX</span>AIX — AI × Coding × Tech</div>
+      <h1 class="title">Dùng Claude dựng giao diện, web, app — và để AI làm thay việc lặp lại</h1>
+      <p class="lede">Workshop online miễn phí cho cộng đồng AIX, do Trần Văn Thuần dẫn. Hai tiếng làm thật: mở Claude ra, dựng sản phẩm, rồi tự động hoá những việc bạn đang làm tay mỗi ngày.</p>
+      <div class="ctas">
+        <a class="btn btn-red" href="#dang-ky">Đăng ký giữ chỗ</a>
+        <span class="seat" id="seat"></span>
+      </div>
+    </div>
+    <div class="ticket" aria-label="Thông tin buổi workshop">
+      <div class="t-top"><span>WORKSHOP AIX</span><span>Chủ nhật</span></div>
+      <div class="t-date">13.12</div>
+      <div class="t-time">20:00 – 22:00</div>
+      <div class="t-cut"></div>
+      <div class="t-foot"><span>Online qua Google Meet</span><span>Link gửi Thứ Bảy 12/12/2026</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.topics{background:var(--panel);padding:clamp(32px,4vw,56px) 0}
+.topics h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-bottom:22px}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.topic{background:var(--bg);border-radius:var(--r);padding:22px}
+.num{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;font-size:15px;margin-bottom:14px}
+.topic h3{font-size:19px;margin-bottom:8px}.topic p{margin:0;color:var(--muted);font-size:15.5px}
+@media(max-width:860px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="topics">
+  <div class="wrap">
+    <h2>Bạn sẽ làm được gì sau buổi này</h2>
+    <div class="tgrid">
+      <article class="topic"><div class="num">1</div><h3>Claude dựng giao diện</h3><p>Từ một câu mô tả ra landing page, dashboard, màn hình app — và cách viết prompt để giao diện không bị “mặt AI”.</p></article>
+      <article class="topic"><div class="num">2</div><h3>Từ giao diện thành web &amp; app chạy thật</h3><p>Ghép frontend với dữ liệu, deploy lên mạng để có link gửi người khác dùng thử ngay trong buổi.</p></article>
+      <article class="topic"><div class="num">3</div><h3>Claude, Gemini, ChatGPT cho công việc</h3><p>Chọn đúng AI cho từng việc, tự động hoá báo cáo, email, xử lý file — những việc lặp lại mỗi ngày.</p></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.reg{padding:clamp(36px,5vw,72px) 0 clamp(48px,6vw,96px)}
+.rgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.side{position:sticky;top:24px}
+.h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+.sub{color:var(--muted);margin:0 0 22px}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:18px;border:1.5px solid var(--line);border-radius:var(--r);margin-bottom:12px;transition:border-color .2s,background .2s}
+.step.done{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 7%,transparent)}
+.icon{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;color:#fff}
+.yt{background:#ff0033}.gh{background:light-dark(#17120f,#3a3438)}
+.st{font-weight:700;font-size:16.5px;margin-bottom:2px}
+.sx{color:var(--muted);font-size:14.5px;margin:0 0 12px}
+.srow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.srow .btn{min-height:44px;padding:0 18px;font-size:15px}
+.tag-ok{color:var(--ok);font-weight:700;font-size:14px}
+.note{font-size:14.5px;color:var(--muted);padding:14px 16px;background:var(--panel);border-radius:12px;margin-top:6px}
+.form{background:var(--panel);border-radius:22px;padding:clamp(20px,3vw,36px)}
+.fh{font-size:21px;font-weight:800;margin-bottom:18px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.field{display:block;margin:0 0 16px;border:0;padding:0}
+.lb{display:block;font-weight:700;font-size:15px;margin-bottom:6px;padding:0}
+.req{color:var(--red-ink)}
+.hint{display:block;color:var(--muted);font-size:13.5px;margin-top:5px}
+.in{width:100%;min-height:48px;padding:11px 14px;font-size:16px;background:var(--bg);border:1.5px solid var(--line);border-radius:12px}
+textarea.in{min-height:96px;resize:vertical}
+.in:focus{border-color:var(--ink);outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:500;font-size:15px}
+.chip input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.proofs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.pt{font-weight:700;font-size:14.5px;margin-bottom:6px}
+.drop{position:relative;display:grid;place-items:center;text-align:center;aspect-ratio:4/3;border:2px dashed var(--line);border-radius:14px;background:var(--bg);overflow:hidden;cursor:pointer;padding:12px}
+.drop:hover,.drop.over{border-color:var(--ink)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:2}
+.drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dl{font-weight:700;font-size:14.5px}.dh{color:var(--muted);font-size:13px}
+.badge{position:absolute;left:8px;bottom:8px;z-index:1;background:rgba(0,0,0,.72);color:#fff;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;margin:4px 0 18px}
+.check input{width:22px;height:22px;margin-top:1px;accent-color:var(--red);flex:none}
+.err{background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red-ink);padding:12px 14px;border-radius:12px;font-weight:500;margin-bottom:14px}
+.submit{width:100%;min-height:54px;font-size:17px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done-box{background:var(--panel);border-radius:22px;padding:clamp(24px,4vw,44px);text-align:center}
+.okmark{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;margin:0 auto 16px}
+.done-box h3{font-size:clamp(24px,3vw,32px);margin-bottom:10px}
+.done-box p{color:var(--muted);max-width:48ch;margin:0 auto 8px}
+[hidden]{display:none!important}
+@media(max-width:860px){.rgrid{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media(max-width:520px){.row2,.proofs{grid-template-columns:minmax(0,1fr)}.drop{aspect-ratio:16/9}}
+</style>
+<section class="reg" id="dang-ky">
+  <div class="wrap rgrid">
+    <div class="side">
+      <h2 class="h2">Đăng ký trong 3 bước</h2>
+      <p class="sub">Workshop miễn phí, dành cho thành viên cộng đồng AIX.</p>
+
+      <div class="step" id="step-youtube">
+        <div class="icon yt"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15V9l5.8 3-5.8 3Z"/></svg></div>
+        <div>
+          <div class="st">1. Đăng ký kênh YouTube AIX</div>
+          <p class="sx">Bấm Đăng ký (Subscribe) trên kênh @AIX_V1_2026, rồi chụp màn hình lại.</p>
+          <div class="srow"><a class="btn btn-red" id="go-youtube" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@AIX_V1_2026">Mở kênh YouTube</a><span class="tag-ok" hidden>✓ Đã mở</span></div>
+        </div>
+      </div>
+
+      <div class="step" id="step-github">
+        <div class="icon gh"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg></div>
+        <div>
+          <div class="st">2. Follow GitHub Tranvanthuan1805</div>
+          <p class="sx">Bấm Follow trên trang GitHub, rồi chụp màn hình nút đã chuyển thành Unfollow.</p>
+          <div class="srow"><a class="btn btn-ink" id="go-github" target="_blank" rel="noopener noreferrer" href="https://github.com/Tranvanthuan1805">Mở trang GitHub</a><span class="tag-ok" hidden>✓ Đã mở</span></div>
+        </div>
+      </div>
+
+      <div class="note"><b>3. Điền form bên cạnh.</b> Link Google Meet sẽ được gửi về email của bạn vào Thứ Bảy 12/12/2026, trước buổi workshop 1 ngày. Nhớ kiểm tra cả hộp thư Spam/Quảng cáo.</div>
+    </div>
+
+    <div>
+      <form class="form" id="form">
+        <div class="fh">Thông tin đăng ký</div>
+        <label class="field"><span class="lb">Họ và tên <span class="req">*</span></span><input class="in" name="fullName" required minlength="2" maxlength="100" autocomplete="name"></label>
+        <div class="row2">
+          <label class="field"><span class="lb">Email <span class="req">*</span></span><input class="in" name="email" type="email" required maxlength="200" autocomplete="email"><span class="hint">Link tham gia gửi về email này</span></label>
+          <label class="field"><span class="lb">Số điện thoại / Zalo <span class="req">*</span></span><input class="in" name="phone" type="tel" required pattern="[0-9+\s.\-]{8,20}" inputmode="tel" autocomplete="tel"></label>
+        </div>
+        <fieldset class="field"><legend class="lb">Bạn đang là <span class="req">*</span></legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="occupation" value="student" checked><span>Sinh viên</span></label>
+            <label class="chip"><input type="radio" name="occupation" value="worker"><span>Đã đi làm</span></label>
+            <label class="chip"><input type="radio" name="occupation" value="other"><span>Khác</span></label>
+          </div>
+        </fieldset>
+        <label class="field"><span class="lb">Trường / Công ty</span><input class="in" name="organization" maxlength="150" placeholder="VD: Đại học FPT Đà Nẵng"></label>
+        <fieldset class="field"><legend class="lb">Trình độ lập trình <span class="req">*</span></legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="level" value="beginner" checked><span>Chưa biết code</span></label>
+            <label class="chip"><input type="radio" name="level" value="basic"><span>Biết code cơ bản</span></label>
+            <label class="chip"><input type="radio" name="level" value="developer"><span>Đang làm dev</span></label>
+          </div>
+        </fieldset>
+        <div class="row2">
+          <label class="field"><span class="lb">Tên tài khoản YouTube <span class="req">*</span></span><input class="in" name="youtubeName" required maxlength="100"><span class="hint">Tài khoản bạn dùng để đăng ký kênh</span></label>
+          <label class="field"><span class="lb">GitHub username <span class="req">*</span></span><input class="in" name="githubUsername" required maxlength="100" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="vd: nguyenvana"></label>
+        </div>
+        <div class="proofs">
+          <div><div class="pt">Ảnh đã đăng ký YouTube <span class="req">*</span></div>
+            <label class="drop" data-kind="youtube"><input type="file" accept="image/*" aria-label="Ảnh đã đăng ký YouTube"><span class="ph"><span class="dl">Chọn hoặc kéo ảnh vào</span><br><span class="dh">JPG, PNG · tối đa 10 MB</span></span></label></div>
+          <div><div class="pt">Ảnh đã follow GitHub <span class="req">*</span></div>
+            <label class="drop" data-kind="github"><input type="file" accept="image/*" aria-label="Ảnh đã follow GitHub"><span class="ph"><span class="dl">Chọn hoặc kéo ảnh vào</span><br><span class="dh">JPG, PNG · tối đa 10 MB</span></span></label></div>
+        </div>
+        <label class="field"><span class="lb">Bạn muốn học/làm được gì sau buổi này?</span><textarea class="in" name="expectation" maxlength="1000" placeholder="VD: tự làm landing page cho shop, tự động gửi báo cáo hằng tuần…"></textarea></label>
+        <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label class="check"><input type="checkbox" name="agree" required><span>Mình xác nhận đã đăng ký kênh YouTube @AIX_V1_2026, đã follow GitHub Tranvanthuan1805 và đồng ý để AIX dùng email này gửi link workshop.</span></label>
+        <div class="err" id="err" role="alert" hidden></div>
+        <button class="btn btn-red submit" id="submit" type="submit">Gửi đăng ký</button>
+      </form>
+
+      <div class="done-box" id="done" role="status" hidden>
+        <div class="okmark"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Bạn đã giữ chỗ thành công!</h3>
+        <p>Link tham gia sẽ gửi tới <b id="done-email"></b> vào Thứ Bảy 12/12/2026. Hẹn gặp bạn lúc 20:00 Chủ nhật 13/12.</p>
+        <p>Rủ thêm bạn bè: gửi họ link trang này nhé.</p>
+      </div>
+
+      <div class="done-box" id="closed" hidden>
+        <h3>Đã đóng đăng ký</h3>
+        <p>Hạn đăng ký đã qua hoặc workshop đã đủ chỗ. Đăng ký kênh YouTube AIX để không lỡ workshop tiếp theo nhé.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>.foot{border-top:1px solid var(--line);padding:22px 0 32px;color:var(--muted);font-size:14px}.foot a{color:var(--ink)}</style>
+<footer class="foot"><div class="wrap">AIX — AI × Coding × Tech · YouTube <a href="https://www.youtube.com/@AIX_V1_2026">@AIX_V1_2026</a> · GitHub <a href="https://github.com/Tranvanthuan1805">Tranvanthuan1805</a></div></footer>
+
+<script src="config.js"></script>
+<script>
+{
+  const C = window.AIX_CONFIG || {};
+  const $ = (s) => document.querySelector(s);
+  const form = $('#form'), errBox = $('#err'), btn = $('#submit');
+  const proofs = { youtube: null, github: null };
+  const STEPS_KEY = 'aix-workshop-steps';
+
+  // ----- Bước 1, 2: đánh dấu đã mở link -----
+  let steps = {};
+  try { steps = JSON.parse(localStorage.getItem(STEPS_KEY) || '{}'); } catch (e) {}
+  function markStep(kind) {
+    steps[kind] = true;
+    try { localStorage.setItem(STEPS_KEY, JSON.stringify(steps)); } catch (e) {}
+    const el = $('#step-' + kind);
+    el.classList.add('done');
+    el.querySelector('.tag-ok').hidden = false;
+  }
+  Object.keys(steps).forEach((k) => steps[k] && $('#step-' + k) && markStep(k));
+  $('#go-youtube').addEventListener('click', () => markStep('youtube'));
+  $('#go-github').addEventListener('click', () => markStep('github'));
+
+  // ----- Số chỗ -----
+  const scriptReady = C.SCRIPT_URL && C.SCRIPT_URL.startsWith('https://script.google.com/');
+  function showClosed() { form.hidden = true; $('#closed').hidden = false; }
+  if (new Date() > new Date(C.DEADLINE)) showClosed();
+  if (scriptReady) {
+    fetch(C.SCRIPT_URL + '?action=stats').then((r) => r.json()).then((s) => {
+      if (s.closed) { showClosed(); $('#seat').textContent = 'Đã đóng đăng ký'; return; }
+      const seat = $('#seat');
+      seat.textContent = '';
+      const b1 = document.createElement('b'); b1.textContent = s.count;
+      seat.append(b1, ' bạn đã đăng ký');
+      if (s.capacity) {
+        const left = Math.max(s.capacity - s.count, 0);
+        const b2 = document.createElement('b'); b2.textContent = left;
+        seat.append(' · còn ', b2, ' chỗ');
+        if (left === 0) showClosed();
+      }
+    }).catch(() => {});
+  }
+
+  // ----- Ảnh minh chứng: nén về JPEG ≤ 1280px -----
+  async function compress(file) {
+    if (!file || !file.type.startsWith('image/')) throw new Error('File không phải ảnh.');
+    if (file.size > 10 * 1024 * 1024) throw new Error('Ảnh quá lớn (tối đa 10 MB).');
+    let bmp;
+    try { bmp = await createImageBitmap(file); } catch (e) { throw new Error('Không đọc được ảnh này. Hãy dùng ảnh JPG hoặc PNG.'); }
+    const k = Math.min(1, 1280 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(bmp, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.82);
+  }
+  document.querySelectorAll('.drop').forEach((drop) => {
+    const kind = drop.dataset.kind, input = drop.querySelector('input');
+    async function pick(file) {
+      showErr('');
+      try {
+        const url = await compress(file);
+        proofs[kind] = url;
+        drop.querySelector('.ph').hidden = true;
+        let img = drop.querySelector('img');
+        if (!img) {
+          img = document.createElement('img'); img.alt = 'Xem trước ảnh minh chứng';
+          const badge = document.createElement('span'); badge.className = 'badge'; badge.textContent = 'Bấm để đổi ảnh';
+          drop.append(img, badge);
+        }
+        img.src = url;
+        markStep(kind);
+      } catch (e) { showErr(e.message); }
+    }
+    input.addEventListener('change', () => pick(input.files[0]));
+    drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
+    drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+    drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('over'); pick(e.dataTransfer.files[0]); });
+  });
+
+  function showErr(msg) { errBox.textContent = msg; errBox.hidden = !msg; }
+
+  // ----- Gửi form -----
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    showErr('');
+    if (!form.reportValidity()) return;
+    if (!proofs.youtube) return showErr('Thêm ảnh chụp màn hình đã đăng ký kênh YouTube.');
+    if (!proofs.github) return showErr('Thêm ảnh chụp màn hình đã follow GitHub.');
+    if (!scriptReady) return showErr('Form chưa được kết nối máy chủ. Báo admin AIX giúp mình nhé.');
+
+    const fd = new FormData(form);
+    const body = Object.fromEntries(['fullName','email','phone','occupation','organization','level','youtubeName','githubUsername','expectation','website'].map((k) => [k, fd.get(k) || '']));
+    body.youtubeImage = proofs.youtube;
+    body.githubImage = proofs.github;
+
+    btn.disabled = true; btn.textContent = 'Đang gửi… (5–15 giây)';
+    try {
+      // text/plain để không bị CORS preflight với Google Apps Script
+      const res = await fetch(C.SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || 'Đăng ký thất bại.');
+      $('#done-email').textContent = body.email;
+      form.hidden = true; $('#done').hidden = false;
+      $('#dang-ky').scrollIntoView({ behavior: 'smooth' });
+    } catch (err) {
+      showErr(err.message === 'Failed to fetch' ? 'Mất kết nối, kiểm tra mạng và thử lại.' : err.message);
+    } finally {
+      btn.disabled = false; btn.textContent = 'Gửi đăng ký';
+    }
+  });
+}
+</script>
+</body>
+</html>
