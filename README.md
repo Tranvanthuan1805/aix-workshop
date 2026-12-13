@@ -36,3 +36,9 @@ Tab `ThongKe` có các số: tổng, chờ duyệt, đã duyệt, đã gửi lin
 
 - Hạn đăng ký và số chỗ nằm trong `CONFIG` ở `Code.gs` (mặc định đóng 20:00 12/12/2026, 100 chỗ) và `DEADLINE` trong `config.js`.
 - (Tuỳ chọn) Thêm GitHub token: Apps Script → Cài đặt dự án → Thuộc tính tập lệnh → `GITHUB_TOKEN`.
+
+## Kho prompt workshop
+
+30 prompt mẫu dùng trong buổi 13.12 nằm ở thư mục [`prompts/`](prompts/):
+- Trang xem và copy: `https://tranvanthuan1805.github.io/aix-workshop/prompts/`
+- Tải trọn bộ: [`prompts/AIX-Prompt-Kit.md`](prompts/AIX-Prompt-Kit.md)

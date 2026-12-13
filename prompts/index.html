@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kho prompt AIX Workshop · 13.12.2026</title>
+<meta name="description" content="30 prompt mẫu tiếng Việt để dựng giao diện, web, app bằng Claude và tự động hoá việc lặp lại.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F7F4EE,#121012);--panel:light-dark(#fff,#1c191c);--ink:light-dark(#17140F,#f4efeb);--muted:light-dark(#5f5751,#b2a9a3);--line:light-dark(#e3ddd8,#332e32);--red:#C63D28;--red-ink:light-dark(#C63D28,#ff6a5e);--code:light-dark(#17140F,#0b0a0b);--r:18px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Be Vietnam Pro',Arial,sans-serif;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{padding:48px 0 32px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;text-decoration:none;color:inherit}
+.mark{background:var(--ink);color:var(--bg);font-weight:800;border-radius:10px;padding:8px 10px;line-height:1}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.05;letter-spacing:-.02em;margin:36px 0 16px;font-weight:800}
+h1 em{font-style:normal;color:var(--red-ink)}
+.lead{font-size:19px;color:var(--muted);max-width:760px;margin:0 0 28px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:14px 22px;font-weight:700;text-decoration:none;font-size:16px;border:2px solid var(--ink);color:var(--ink)}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.formula{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:40px 0 8px}
+.formula div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.formula b{display:block;color:var(--red-ink);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:16px 0;border-bottom:1px solid var(--line)}
+.search{width:100%;font:inherit;font-size:16px;padding:14px 18px;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
+.search:focus{outline:none;border-color:var(--red)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:4px}
+.chip{flex:none;font:inherit;font-size:14px;font-weight:700;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.group{padding:48px 0 8px}
+.group-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:20px}
+.gnum{font-size:44px;font-weight:800;color:var(--red-ink);line-height:1}
+.group h2{margin:0;font-size:28px}
+.group-head p{margin:4px 0 0;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px}
+.card-head{display:flex;gap:10px;align-items:baseline}
+.pid{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;color:#fff;background:var(--red);border-radius:6px;padding:2px 7px}
+.card h3{margin:0;font-size:18px;line-height:1.3}
+.when{margin:0;color:var(--muted);font-size:14px}
+pre{flex:1;margin:0;background:var(--code);color:#F7F4EE;border-radius:12px;padding:16px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:break-word;max-height:320px;overflow:auto}
+.copy{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:10px;padding:12px;background:var(--ink);color:var(--bg);cursor:pointer}
+.copy.done{background:#14804a;color:#fff}
+.empty{display:none;padding:48px 0;color:var(--muted)}
+footer{padding:56px 0;color:var(--muted);font-size:14px}
+footer a{color:inherit}
+@media (max-width:720px){.formula{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="brand" href="../"><span class="mark">AIX</span>AIX — AI × Coding × Tech</a>
+<h1>Kho <em>30 prompt</em> mẫu<br>từ workshop 13.12</h1>
+<p class="lead">Copy, thay chỗ trong [NGOẶC VUÔNG] bằng thông tin của bạn, rồi dán vào Claude, ChatGPT hoặc Gemini. Dùng miễn phí, chia sẻ thoải mái.</p>
+<div class="actions">
+<a class="btn primary" href="AIX-Prompt-Kit.md" download>Tải trọn bộ (.md)</a>
+<a class="btn" href="https://github.com/Tranvanthuan1805/aix-workshop/tree/main/prompts">Xem trên GitHub</a>
+</div>
+<div class="formula">
+<div><b>1 · Vai trò</b>AI đóng vai ai</div>
+<div><b>2 · Bối cảnh</b>Cho ai, để làm gì</div>
+<div><b>3 · Nhiệm vụ</b>Làm chính xác việc gì</div>
+<div><b>4 · Ràng buộc</b>Phong cách, giới hạn</div>
+<div><b>5 · Đầu ra</b>Trả về dạng nào</div>
+</div>
+</header>
+</div>
+<div class="tools"><div class="wrap">
+<input class="search" type="search" placeholder="Tìm prompt: landing, portfolio, báo cáo, debug…" aria-label="Tìm prompt">
+<div class="chips"><button class="chip on" data-g="all">Tất cả</button><button class="chip" data-g="nen-tang">01 · Nền tảng</button><button class="chip" data-g="giao-dien-web">02 · Dựng giao diện và web</button><button class="chip" data-g="app-tuong-tac">03 · App nhỏ có tương tác</button><button class="chip" data-g="chinh-sua">04 · Chỉnh sửa sau bản nháp</button><button class="chip" data-g="san-pham-that">05 · Đưa lên sản phẩm thật và học code</button><button class="chip" data-g="tu-dong-hoa">06 · Tự động hoá việc lặp lại</button></div>
+</div></div>
+<main class="wrap">
+<section class="group" id="nen-tang" data-g="nen-tang"><div class="group-head"><span class="gnum">01</span><div><h2>Nền tảng</h2><p>Công thức chung để mọi prompt khác đều tốt hơn.</p></div></div><div class="cards"><article class="card" data-g="nen-tang" data-search="p01 khung prompt 5 phần (điền vào chỗ trống) dùng cho bất kỳ việc gì: code, thiết kế, viết, báo cáo. bạn là [vai trò: designer web / lập trình viên java / chuyên viên marketing...].
+
+bối cảnh: [ai sẽ dùng, mục đích là gì, bạn đang ở giai đoạn nào].
+
+nhiệm vụ: [việc cụ thể cần làm, liệt kê từng phần nếu có].
+
+ràng buộc:
+- [phong cách, màu sắc, ngôn ngữ]
+- [công nghệ bắt buộc hoặc không được dùng]
+- [độ dài, giới hạn, thiết bị]
+
+đầu ra: [định dạng: một file html / bảng / đoạn code / 5 gạch đầu dòng...].">
+<div class="card-head"><span class="pid">P01</span><h3>Khung prompt 5 phần (điền vào chỗ trống)</h3></div>
+<p class="when">Dùng cho bất kỳ việc gì: code, thiết kế, viết, báo cáo.</p>
+<pre>Bạn là [VAI TRÒ: designer web / lập trình viên Java / chuyên viên marketing...].
+
+Bối cảnh: [AI sẽ dùng, mục đích là gì, bạn đang ở giai đoạn nào].
+
+Nhiệm vụ: [Việc cụ thể cần làm, liệt kê từng phần nếu có].
+
+Ràng buộc:
+- [Phong cách, màu sắc, ngôn ngữ]
+- [Công nghệ bắt buộc hoặc không được dùng]
+- [Độ dài, giới hạn, thiết bị]
+
+Đầu ra: [Định dạng: một file HTML / bảng / đoạn code / 5 gạch đầu dòng...].</pre>
+<button class="copy" type="button">Copy prompt</button>
+</article><article class="card" data-g="nen-tang" data-search="p02 để ai hỏi lại trước khi làm khi bạn chưa rõ mình muốn gì, hoặc việc lớn dễ hiểu sai. mình muốn [mô tả ngắn ý tưởng].
+
+trước khi làm, hãy hỏi mình tối đa 5 câu để hiểu rõ yêu cầu (người dùng là ai, cần những phần nào, phong cách ra sao, ràng buộc kỹ thuật). mỗi câu kèm 2–3 lựa chọn gợi ý để mình chọn nhanh. chỉ bắt đầu làm sau khi mình trả lời.">
+<div class="card-head"><span class="pid">P02</span><h3>Để AI hỏi lại trước khi làm</h3></div>
+<p class="when">Khi bạn chưa rõ mình muốn gì, hoặc việc lớn dễ hiểu sai.</p>
+<pre>Mình muốn [MÔ TẢ NGẮN Ý TƯỞNG].
+
+Trước khi làm, hãy hỏi mình tối đa 5 câu để hiểu rõ yêu cầu (người dùng là ai, cần những phần nào, phong cách ra sao, ràng buộc kỹ thuật). Mỗi câu kèm 2–3 lựa chọn gợi ý để mình chọn nhanh. Chỉ bắt đầu làm sau khi mình trả lời.</pre>
+<button class="copy" type="button">Copy prompt</button>
+</article><article class="card" data-g="nen-tang" data-search="p03 nhờ ai chấm điểm và viết lại prompt của bạn khi kết quả chưa như ý và bạn muốn biết prompt thiếu gì. đây là prompt mình vừa viết:
+&quot;&quot;&quot;
+[dán prompt của bạn]
+&quot;&quot;&quot;
+
+hãy chấm prompt này theo 5 phần: vai trò, bối cảnh, nhiệm vụ, ràng buộc, đầu ra (mỗi phần 0–2 điểm). chỉ ra phần nào thiếu hoặc mơ hồ, rồi viết lại một phiên bản tốt hơn mà mình có thể dùng ngay.">
+<div class="card-head"><span class="pid">P03</span><h3>Nhờ AI chấm điểm và viết lại prompt của bạn</h3></div>
+<p class="when">Khi kết quả chưa như ý và bạn muốn biết prompt thiếu gì.</p>
+<pre>Đây là prompt mình vừa viết:
+&quot;&quot;&quot;
+[DÁN PROMPT CỦA BẠN]
+&quot;&quot;&quot;
+
+Hãy chấm prompt này theo 5 phần: Vai trò, Bối cảnh, Nhiệm vụ, Ràng buộc, Đầu ra (mỗi phần 0–2 điểm). Chỉ ra phần nào thiếu hoặc mơ hồ, rồi viết lại một phiên bản tốt hơn mà mình có thể dùng ngay.</pre>
+<button class="copy" type="button">Copy prompt</button>
+</article></div></section><section class="group" id="giao-dien-web" data-g="giao-dien-web"><div class="group-head"><span class="gnum">02</span><div><h2>Dựng giao diện và web</h2><p>Từ một mô tả ra trang chạy được ngay trong Claude.</p></div></div><div class="cards"><article class="card" data-g="giao-dien-web" data-search="p04 landing page đăng ký sự kiện (demo 1) trang đăng ký workshop, hội thảo, sự kiện clb. bạn là designer web. dựng landing page đăng ký workshop &quot;[tên workshop]&quot; cho cộng đồng [tên cộng đồng]:
+- bên trái: tiêu đề lớn, một đoạn mô tả 2 câu, nút &quot;đăng ký giữ chỗ&quot; và dòng &quot;còn [số] chỗ&quot;.
+- bên phải: thẻ vé màu đỏ, hơi nghiêng, ghi ngày [ngày], giờ [giờ], hình thức [online/offline].
+- bên dưới: 3 lợi ích khi tham gia, lịch trình buổi học, form đăng ký (họ tên, email, số điện thoại).
+nền trắng ngà, chữ đen đậm, điểm nhấn đỏ cam, font be vietnam pro. chạy tốt trên điện thoại. xuất ra một file html duy nhất.">
+<div class="card-head"><span class="pid">P04</span><h3>Landing page đăng ký sự kiện (Demo 1)</h3></div>
+<p class="when">Trang đăng ký workshop, hội thảo, sự kiện CLB.</p>
+<pre>Bạn là designer web. Dựng landing page đăng ký workshop &quot;[TÊN WORKSHOP]&quot; cho cộng đồng [TÊN CỘNG ĐỒNG]:
+- Bên trái: tiêu đề lớn, một đoạn mô tả 2 câu, nút &quot;Đăng ký giữ chỗ&quot; và dòng &quot;còn [SỐ] chỗ&quot;.
+- Bên phải: thẻ vé màu đỏ, hơi nghiêng, ghi ngày [NGÀY], giờ [GIỜ], hình thức [ONLINE/OFFLINE].
+- Bên dưới: 3 lợi ích khi tham gia, lịch trình buổi học, form đăng ký (họ tên, email, số điện thoại).
+Nền trắng ngà, chữ đen đậm, điểm nhấn đỏ cam, font Be Vietnam Pro. Chạy tốt trên điện thoại. Xuất ra một file HTML duy nhất.</pre>
+<button class="copy" type="button">Copy prompt</button>
+</article><article class="card" data-g="giao-dien-web" data-search="p05 portfolio cá nhân cho sinh viên it trang giới thiệu bản thân để gửi nhà tuyển dụng. bạn là designer web chuyên làm portfolio cho developer. dựng trang portfolio một trang cho mình:
+- tên: [họ tên], vị trí mong muốn: [vd: fullstack developer intern].
+- phần giới thiệu ngắn 3 câu, kỹ năng chia nhóm (frontend, backend, công cụ).
+- 3 dự án nổi bật, mỗi dự án: tên, mô tả 1 câu, công nghệ, kết quả có số liệu, nút xem demo và github.
+- thành tích, liên hệ (email, github, linkedin).
+phong cách [tối giản / retro 8-bit / tối màu hiện đại]. chạy tốt trên điện thoại. một file html duy nhất, có hiệu ứng xuất hiện nhẹ khi cuộn.
+
+thông tin của mình: [dán cv hoặc gạch đầu dòng]">
+<div class="card-head"><span class="pid">P05</span><h3>Portfolio cá nhân cho sinh viên IT</h3></div>
+<p class="when">Trang giới thiệu bản thân để gửi nhà tuyển dụng.</p>
+<pre>Bạn là designer web chuyên làm portfolio cho developer. Dựng trang portfolio một trang cho mình:
+- Tên: [HỌ TÊN], vị trí mong muốn: [VD: Fullstack Developer Intern].
+- Phần giới thiệu ngắn 3 câu, kỹ năng chia nhóm (Frontend, Backend, Công cụ).
+- 3 dự án nổi bật, mỗi dự án: tên, mô tả 1 câu, công nghệ, kết quả có số liệu, nút xem demo và GitHub.
+- Thành tích, liên hệ (email, GitHub, LinkedIn).
+Phong cách [tối giản / retro 8-bit / tối màu hiện đại]. Chạy tốt trên điện thoại. Một file HTML duy nhất, có hiệu ứng xuất hiện nhẹ khi cuộn.
+
+Thông tin của mình: [DÁN CV HOẶC GẠCH ĐẦU DÒNG]</pre>
+<button class="copy" type="button">Copy prompt</button>
+</article><article class="card" data-g="giao-dien-web" data-search="p06 landing page bán khoá học hoặc sản phẩm số trang bán hàng có bảng giá và câu hỏi thường gặp. bạn là designer web kiêm copywriter. dựng landing page bán [tên khoá học / sản phẩm] cho [đối tượng].
+các phần: tiêu đề nêu kết quả người học đạt được, 3 vấn đề họ đang gặp, lộ trình [số] tuần, giới thiệu người dạy, bảng giá 2 gói (gói [tên 1] [giá 1], gói [tên 2] [giá 2]), 5 câu hỏi thường gặp dạng mở/đóng, nút đăng ký cố định ở cuối màn hình trên điện thoại.
+giọng văn thân thiện, tiếng việt, không phóng đại. một file html duy nhất.">
+<div class="card-head"><span class="pid">P06</span><h3>Landing page bán khoá học hoặc sản phẩm số</h3></div>
+<p class="when">Trang bán hàng có bảng giá và câu hỏi thường gặp.</p>
+<pre>Bạn là designer web kiêm copywriter. Dựng landing page bán [TÊN KHOÁ HỌC / SẢN PHẨM] cho [ĐỐI TƯỢNG].
+Các phần: tiêu đề nêu kết quả người học đạt được, 3 vấn đề họ đang gặp, lộ trình [SỐ] tuần, giới thiệu người dạy, bảng giá 2 gói (gói [TÊN 1] [GIÁ 1], gói [TÊN 2] [GIÁ 2]), 5 câu hỏi thường gặp dạng mở/đóng, nút đăng ký cố định ở cuối màn hình trên điện thoại.
+Giọng văn thân thiện, tiếng Việt, không phóng đại. Một file HTML duy nhất.</pre>
+<button class="copy" type="button">Copy prompt</button>
+</article><article class="card" data-g="giao-dien-web" data-search="p07 trang giới thiệu công ty hoặc dịch vụ website cho công ty nhỏ, cửa hàng, dịch vụ outsourcing. bạn là designer web cho doanh nghiệp b2b. dựng trang giới thiệu cho [tên công ty], lĩnh vực [lĩnh vực].
+các phần: hero với 1 câu giá trị cốt lõi, các dịch vụ chính ([dịch vụ 1], [dịch vụ 2], [dịch vụ 3]), quy trình làm việc 4 bước, dự án tiêu biểu dạng thẻ, khách hàng nói gì (để trống chỗ cho mình tự điền, không tự bịa), form liên hệ.
+tông màu [màu thương hiệu], chuyên nghiệp, đáng tin cậy. một file html duy nhất.">
+<div class="card-head"><span class="pid">P07</span><h3>Trang giới thiệu công ty hoặc dịch vụ</h3></div>
+<p class="when">Website cho công ty nhỏ, cửa hàng, dịch vụ outsourcing.</p>
+<pre>Bạn là designer web cho doanh nghiệp B2B. Dựng trang giới thiệu cho [TÊN CÔNG TY], lĩnh vực [LĨNH VỰC].
+Các phần: hero với 1 câu giá trị cốt lõi, các dịch vụ chính ([DỊCH VỤ 1], [DỊCH VỤ 2], [DỊCH VỤ 3]), quy trình làm việc 4 bước, dự án tiêu biểu dạng thẻ, khách hàng nói gì (để trống chỗ cho mình tự điền, không tự bịa), form liên hệ.
+Tông màu [MÀU THƯƠNG HIỆU], chuyên nghiệp, đáng tin cậy. Một file HTML duy nhất.</pre>
+<button class="copy" type="button">Copy prompt</button>
+</article><article class="card" data-g="giao-dien-web" data-search="p08 dashboard quản trị trang admin xem số liệu, đơn hàng, người dùng. bạn là ui designer cho phần mềm quản trị. dựng dashboard admin cho [hệ thống, vd: website bán khoá học]:
+- thanh menu bên trái: tổng quan, [mục 2], [mục 3], cài đặt.
+- hàng thẻ số liệu: [vd: doanh thu tháng, học viên mới, tỉ lệ hoàn thành].
+- biểu đồ đường theo 12 tháng và bảng [vd: 10 đơn hàng gần nhất] có ô tìm kiếm, lọc theo trạng thái.
+dùng dữ liệu giả hợp lý để minh hoạ. tiếng việt, đơn vị đồng. một file html duy nhất.">
+<div class="card-head"><span class="pid">P08</span><h3>Dashboard quản trị</h3></div>
+<p class="when">Trang admin xem số liệu, đơn hàng, người dùng.</p>
+<pre>Bạn là UI designer cho phần mềm quản trị. Dựng dashboard admin cho [HỆ THỐNG, VD: website bán khoá học]:
+- Thanh menu bên trái: Tổng quan, [MỤC 2], [MỤC 3], Cài đặt.
+- Hàng thẻ số liệu: [VD: doanh thu tháng, học viên mới, tỉ lệ hoàn thành].
+- Biểu đồ đường theo 12 tháng và bảng [VD: 10 đơn hàng gần nhất] có ô tìm kiếm, lọc theo trạng thái.
+Dùng dữ liệu giả hợp lý để minh hoạ. Tiếng Việt, đơn vị đồng. Một file HTML duy nhất.</pre>
+<button class="copy" type="button">Copy prompt</button>
+</article><article class="card" data-g="giao-dien-web" data-search="p09 dựng lại giao diện từ ảnh chụp màn hình bạn có ảnh một thiết kế, bản phác tay hoặc trang tham khảo. [đính kèm ảnh]
+
+hãy dựng lại giao diện trong ảnh thành một file html chạy được: giữ bố cục, khoảng cách và thứ bậc chữ; màu sắc lấy gần đúng từ ảnh. thay toàn bộ chữ và logo bằng nội dung của mình: [nội dung]. chỗ nào trong ảnh không rõ, hãy chọn phương án hợp lý và liệt kê lại cho mình ở cuối.">
+<div class="card-head"><span class="pid">P09</span><h3>Dựng lại giao diện từ ảnh chụp màn hình</h3></div>
+<p class="when">Bạn có ảnh một thiết kế, bản phác tay hoặc trang tham khảo.</p>
+<pre>[ĐÍNH KÈM ẢNH]
+
+Hãy dựng lại giao diện trong ảnh thành một file HTML chạy được: giữ bố cục, khoảng cách và thứ bậc chữ; màu sắc lấy gần đúng từ ảnh. Thay toàn bộ chữ và logo bằng nội dung của mình: [NỘI DUNG]. Chỗ nào trong ảnh không rõ, hãy chọn phương án hợp lý và liệt kê lại cho mình ở cuối.</pre>
+<button class="copy" type="button">Copy prompt</button>
+</article><article class="card" data-g="giao-dien-web" data-search="p10 làm trang chạy tốt trên điện thoại trang đã có nhưng vỡ bố cục trên màn hình nhỏ. đây là trang hiện tại của mình: [dán code hoặc đính kèm file]
+
+hãy làm trang này hiển thị tốt trên điện thoại (màn hình 375px) mà không đổi giao diện trên máy tính: cột xếp chồng, chữ không tràn, nút đủ lớn để bấm bằng ngón tay, ảnh co theo màn hình, menu thu gọn thành nút. liệt kê những gì bạn đã đổi.">
+<div class="card-head"><span class="pid">P10</span><h3>Làm trang chạy tốt trên điện thoại</h3></div>
+<p class="when">Trang đã có nhưng vỡ bố cục trên màn hình nhỏ.</p>
+<pre>Đây là trang hiện tại của mình: [DÁN CODE HOẶC ĐÍNH KÈM FILE]
+
+Hãy làm trang này hiển thị tốt trên điện thoại (màn hình 375px) mà không đổi giao diện trên máy tính: cột xếp chồng, chữ không tràn, nút đủ lớn để bấm bằng ngón tay, ảnh co theo màn hình, menu thu gọn thành nút. Liệt kê những gì bạn đã đổi.</pre>
+<button class="copy" type="button">Copy prompt</button>
+</article></div></section><section class="group" id="app-tuong-tac" data-g="app-tuong-tac"><div class="group-head"><span class="gnum">03</span><div><h2>App nhỏ có tương tác</h2><p>Claude viết cả logic, không chỉ giao diện.</p></div></div><div class="cards"><article class="card" data-g="app-tuong-tac" data-search="p11 app quản lý chi tiêu cá nhân (demo 2) ví dụ đầu tiên để thấy ai viết cả phần xử lý. dựng app quản lý chi tiêu cá nhân:
+- nhập khoản chi: tên, số tiền, danh mục (ăn uống, đi lại, học tập, giải trí, khác), ngày.
+- hiển thị tổng chi theo tháng, biểu đồ tròn theo danh mục, danh sách khoản chi có nút xoá.
+- lưu dữ liệu ngay trong trình duyệt để tải lại trang không mất.
+giao diện tối giản, tiếng việt, đơn vị đồng có dấu chấm ngăn cách hàng nghìn. một file html duy nhất.">
+<div class="card-head"><span class="pid">P11</span><h3>App quản lý chi tiêu cá nhân (Demo 2)</h3></div>
+<p class="when">Ví dụ đầu tiên để thấy AI viết cả phần xử lý.</p>
+<pre>Dựng app quản lý chi tiêu cá nhân:
+- Nhập khoản chi: tên, số tiền, danh mục (Ăn uống, Đi lại, Học tập, Giải trí, Khác), ngày.
+- Hiển thị tổng chi theo tháng, biểu đồ tròn theo danh mục, danh sách khoản chi có nút xoá.
+- Lưu dữ liệu ngay trong trình duyệt để tải lại trang không mất.
+Giao diện tối giản, tiếng Việt, đơn vị đồng có dấu chấm ngăn cách hàng nghìn. Một file HTML duy nhất.</pre>
+<button class="copy" type="button">Copy prompt</button>
+</article><article class="card" data-g="app-tuong-tac" data-search="p12 bảng công việc kiểu kanban cho nhóm quản lý việc của nhóm đồ án, clb, team nhỏ. dựng bảng công việc kiểu kanban với 4 cột: cần làm, đang làm, chờ duyệt, xong.
+mỗi thẻ có: tên việc, người phụ trách, hạn chót, mức ưu tiên (màu và chữ). kéo thả thẻ giữa các cột, lọc theo người phụ trách, thẻ quá hạn được đánh dấu &quot;quá hạn&quot;. lưu trong trình duyệt. tiếng việt. một file html duy nhất.">
+<div class="card-head"><span class="pid">P12</span><h3>Bảng công việc kiểu Kanban cho nhóm</h3></div>
+<p class="when">Quản lý việc của nhóm đồ án, CLB, team nhỏ.</p>
+<pre>Dựng bảng công việc kiểu Kanban với 4 cột: Cần làm, Đang làm, Chờ duyệt, Xong.
+Mỗi thẻ có: tên việc, người phụ trách, hạn chót, mức ưu tiên (màu và chữ). Kéo thả thẻ giữa các cột, lọc theo người phụ trách, thẻ quá hạn được đánh dấu &quot;Quá hạn&quot;. Lưu trong trình duyệt. Tiếng Việt. Một file HTML duy nhất.</pre>
+<button class="copy" type="button">Copy prompt</button>
+</article><article class="card" data-g="app-tuong-tac" data-search="p13 app học từ vựng bằng flashcard và quiz ôn toeic, ielts hoặc từ vựng chuyên ngành. dựng app học từ vựng gồm 2 chế độ:
+1. flashcard: lật thẻ xem nghĩa, đánh dấu &quot;đã nhớ&quot; / &quot;chưa nhớ&quot;.
+2. quiz: 10 câu trắc nghiệm 4 đáp án lấy ngẫu nhiên, chấm điểm cuối bài, xem lại câu sai.
+dữ liệu từ vựng: [dán danh sách: từ - nghĩa - ví dụ] (nếu chưa có, tạo sẵn 20 từ toeic chủ đề [chủ đề]). lưu tiến độ trong trình duyệt. một file html duy nhất.">
+<div class="card-head"><span class="pid">P13</span><h3>App học từ vựng bằng flashcard và quiz</h3></div>
+<p class="when">Ôn TOEIC, IELTS hoặc từ vựng chuyên ngành.</p>
+<pre>Dựng app học từ vựng gồm 2 chế độ:
+1. Flashcard: lật thẻ xem nghĩa, đánh dấu &quot;Đã nhớ&quot; / &quot;Chưa nhớ&quot;.
+2. Quiz: 10 câu trắc nghiệm 4 đáp án lấy ngẫu nhiên, chấm điểm cuối bài, xem lại câu sai.
+Dữ liệu từ vựng: [DÁN DANH SÁCH: từ - nghĩa - ví dụ] (nếu chưa có, tạo sẵn 20 từ TOEIC chủ đề [CHỦ ĐỀ]). Lưu tiến độ trong trình duyệt. Một file HTML duy nhất.</pre>
+<button class="copy" type="button">Copy prompt</button>
+</article><article class="card" data-g="app-tuong-tac" data-search="p14 máy tính chia tiền nhóm đi chơi, ăn uống chung, quỹ lớp. dựng app chia tiền nhóm: thêm thành viên, thêm khoản chi (ai trả, bao nhiêu, chia cho những ai). app tính mỗi người đang dư hay nợ bao nhiêu và đề xuất số lần chuyển khoản ít nhất để cân bằng. có nút sao chép kết quả dạng tin nhắn để gửi vào nhóm chat. đơn vị đồng, tiếng việt. một file html duy nhất.">
+<div class="card-head"><span class="pid">P14</span><h3>Máy tính chia tiền nhóm</h3></div>
+<p class="when">Đi chơi, ăn uống chung, quỹ lớp.</p>
+<pre>Dựng app chia tiền nhóm: thêm thành viên, thêm khoản chi (ai trả, bao nhiêu, chia cho những ai). App tính mỗi người đang dư hay nợ bao nhiêu và đề xuất số lần chuyển khoản ít nhất để cân bằng. Có nút sao chép kết quả dạng tin nhắn để gửi vào nhóm chat. Đơn vị đồng, tiếng Việt. Một file HTML duy nhất.</pre>
+<button class="copy" type="button">Copy prompt</button>
+</article><article class="card" data-g="app-tuong-tac" data-search="p15 app điểm danh cho lớp hoặc clb điểm danh buổi sinh hoạt, buổi học. dựng app điểm danh: dán danh sách thành viên (mỗi dòng một tên), tạo buổi mới theo ngày, bấm để đánh dấu có mặt / vắng / có phép. thống kê tỉ lệ chuyên cần của từng người, ai vắng quá [số] buổi được đánh dấu &quot;cần nhắc&quot;. xuất toàn bộ ra file csv để mở bằng excel. lưu trong trình duyệt. một file html duy nhất.">
+<div class="card-head"><span class="pid">P15</span><h3>App điểm danh cho lớp hoặc CLB</h3></div>
+<p class="when">Điểm danh buổi sinh hoạt, buổi học.</p>
+<pre>Dựng app điểm danh: dán danh sách thành viên (mỗi dòng một tên), tạo buổi mới theo ngày, bấm để đánh dấu Có mặt / Vắng / Có phép. Thống kê tỉ lệ chuyên cần của từng người, ai vắng quá [SỐ] buổi được đánh dấu &quot;Cần nhắc&quot;. Xuất toàn bộ ra file CSV để mở bằng Excel. Lưu trong trình duyệt. Một file HTML duy nhất.</pre>
+<button class="copy" type="button">Copy prompt</button>
+</article></div></section><section class="group" id="chinh-sua" data-g="chinh-sua"><div class="group-head"><span class="gnum">04</span><div><h2>Chỉnh sửa sau bản nháp</h2><p>Bước tạo khác biệt: góp ý cụ thể, mỗi vòng 1–2 thay đổi.</p></div></div><div class="cards"><article class="card" data-g="chinh-sua" data-search="p16 sửa theo ảnh chụp có khoanh đỏ nhanh hơn mô tả bằng chữ rất nhiều. [đính kèm ảnh chụp màn hình đã khoanh / vẽ mũi tên]
+
+mình đã khoanh đỏ những chỗ cần sửa:
+1. [chỗ 1]: [muốn đổi thành gì]
+2. [chỗ 2]: [muốn đổi thành gì]
+chỉ sửa những chỗ đã khoanh, giữ nguyên mọi phần khác.">
+<div class="card-head"><span class="pid">P16</span><h3>Sửa theo ảnh chụp có khoanh đỏ</h3></div>
+<p class="when">Nhanh hơn mô tả bằng chữ rất nhiều.</p>
+<pre>[ĐÍNH KÈM ẢNH CHỤP MÀN HÌNH ĐÃ KHOANH / VẼ MŨI TÊN]
+
+Mình đã khoanh đỏ những chỗ cần sửa:
+1. [Chỗ 1]: [muốn đổi thành gì]
+2. [Chỗ 2]: [muốn đổi thành gì]
+Chỉ sửa những chỗ đã khoanh, giữ nguyên mọi phần khác.</pre>
+<button class="copy" type="button">Copy prompt</button>
+</article><article class="card" data-g="chinh-sua" data-search="p17 chỉ sửa một phần, giữ nguyên phần còn lại tránh việc ai làm lại cả trang khi bạn chỉ muốn sửa một chỗ. giữ nguyên toàn bộ bố cục, màu sắc và nội dung hiện tại. chỉ thay đổi phần [tên phần, vd: form đăng ký]:
+- [thay đổi 1, vd: thêm ô chọn &quot;bạn là sinh viên năm mấy&quot;]
+- [thay đổi 2, vd: nút gửi chuyển sang màu đỏ, bo tròn]
+sau khi sửa, liệt kê chính xác những dòng đã thay đổi.">
+<div class="card-head"><span class="pid">P17</span><h3>Chỉ sửa một phần, giữ nguyên phần còn lại</h3></div>
+<p class="when">Tránh việc AI làm lại cả trang khi bạn chỉ muốn sửa một chỗ.</p>
+<pre>Giữ nguyên toàn bộ bố cục, màu sắc và nội dung hiện tại. Chỉ thay đổi phần [TÊN PHẦN, VD: form đăng ký]:
+- [Thay đổi 1, VD: thêm ô chọn &quot;Bạn là sinh viên năm mấy&quot;]
+- [Thay đổi 2, VD: nút gửi chuyển sang màu đỏ, bo tròn]
+Sau khi sửa, liệt kê chính xác những dòng đã thay đổi.</pre>
+<button class="copy" type="button">Copy prompt</button>
+</article><article class="card" data-g="chinh-sua" data-search="p18 thử 3 phong cách thiết kế khác nhau chưa chắc hướng thiết kế, muốn có lựa chọn để so sánh. giữ nguyên nội dung và cấu trúc trang hiện tại, làm 3 phiên bản phong cách khác nhau để mình so sánh:
+1. tối giản, nhiều khoảng trắng, chữ đen trên nền sáng.
+2. hiện đại tối màu, điểm nhấn neon.
+3. [phong cách bạn muốn, vd: retro 8-bit / báo chí / dễ thương].
+mỗi phiên bản ghi 1 câu: hợp với đối tượng nào.">
+<div class="card-head"><span class="pid">P18</span><h3>Thử 3 phong cách thiết kế khác nhau</h3></div>
+<p class="when">Chưa chắc hướng thiết kế, muốn có lựa chọn để so sánh.</p>
+<pre>Giữ nguyên nội dung và cấu trúc trang hiện tại, làm 3 phiên bản phong cách khác nhau để mình so sánh:
+1. Tối giản, nhiều khoảng trắng, chữ đen trên nền sáng.
+2. Hiện đại tối màu, điểm nhấn neon.
+3. [PHONG CÁCH BẠN MUỐN, VD: retro 8-bit / báo chí / dễ thương].
+Mỗi phiên bản ghi 1 câu: hợp với đối tượng nào.</pre>
+<button class="copy" type="button">Copy prompt</button>
+</article><article class="card" data-g="chinh-sua" data-search="p19 rà soát lỗi hiển thị và trải nghiệm trước khi gửi link cho người khác xem. đóng vai một qa tester khó tính. rà soát trang này và liệt kê lỗi theo 4 nhóm: hiển thị trên điện thoại, độ tương phản và cỡ chữ dễ đọc, nút và form (thiếu kiểm tra dữ liệu, thông báo lỗi), nội dung (lỗi chính tả, chữ giữ chỗ còn sót). xếp theo mức độ nghiêm trọng, sau đó sửa tất cả lỗi mức cao.">
+<div class="card-head"><span class="pid">P19</span><h3>Rà soát lỗi hiển thị và trải nghiệm</h3></div>
+<p class="when">Trước khi gửi link cho người khác xem.</p>
+<pre>Đóng vai một QA tester khó tính. Rà soát trang này và liệt kê lỗi theo 4 nhóm: hiển thị trên điện thoại, độ tương phản và cỡ chữ dễ đọc, nút và form (thiếu kiểm tra dữ liệu, thông báo lỗi), nội dung (lỗi chính tả, chữ giữ chỗ còn sót). Xếp theo mức độ nghiêm trọng, sau đó sửa tất cả lỗi mức Cao.</pre>
+<button class="copy" type="button">Copy prompt</button>
+</article></div></section><section class="group" id="san-pham-that" data-g="san-pham-that"><div class="group-head"><span class="gnum">05</span><div><h2>Đưa lên sản phẩm thật và học code</h2><p>Từ bản dựng trong chat tới dự án Next.js + Supabase + Vercel.</p></div></div><div class="cards"><article class="card" data-g="san-pham-that" data-search="p20 chuyển trang html thành dự án next.js khi bản nháp đã ổn và bạn muốn làm thành sản phẩm. bạn là senior frontend developer. chuyển trang html dưới đây thành dự án next.js (app router) dùng typescript và tailwind css:
+- tách thành các component rõ ràng, mỗi component một file, đặt tên theo chức năng.
+- dữ liệu (danh sách dự án, bảng giá...) tách ra file riêng để dễ sửa.
+- đưa ra cây thư mục trước, sau đó là code từng file, cuối cùng là lệnh để chạy thử.
+code tuân thủ clean code, có kiểu dữ liệu đầy đủ.
+
+[dán code html]">
+<div class="card-head"><span class="pid">P20</span><h3>Chuyển trang HTML thành dự án Next.js</h3></div>
+<p class="when">Khi bản nháp đã ổn và bạn muốn làm thành sản phẩm.</p>
+<pre>Bạn là senior frontend developer. Chuyển trang HTML dưới đây thành dự án Next.js (App Router) dùng TypeScript và Tailwind CSS:
+- Tách thành các component rõ ràng, mỗi component một file, đặt tên theo chức năng.
+- Dữ liệu (danh sách dự án, bảng giá...) tách ra file riêng để dễ sửa.
+- Đưa ra cây thư mục trước, sau đó là code từng file, cuối cùng là lệnh để chạy thử.
+Code tuân thủ Clean Code, có kiểu dữ liệu đầy đủ.
+
+[DÁN CODE HTML]</pre>
+<button class="copy" type="button">Copy prompt</button>
+</article><article class="card" data-g="san-pham-that" data-search="p21 thiết kế database trên supabase app cần lưu dữ liệu thật và đăng nhập. bạn là backend engineer. mình đang làm [mô tả app], người dùng có thể [các hành động chính].
+hãy thiết kế database trên supabase (postgresql):
+1. danh sách bảng, cột, kiểu dữ liệu, khoá chính, khoá ngoại (trình bày dạng bảng).
+2. câu lệnh sql tạo bảng.
+3. chính sách row level security để mỗi người chỉ xem và sửa dữ liệu của mình.
+4. đoạn code typescript mẫu để đọc và ghi dữ liệu từ next.js.">
+<div class="card-head"><span class="pid">P21</span><h3>Thiết kế database trên Supabase</h3></div>
+<p class="when">App cần lưu dữ liệu thật và đăng nhập.</p>
+<pre>Bạn là backend engineer. Mình đang làm [MÔ TẢ APP], người dùng có thể [CÁC HÀNH ĐỘNG CHÍNH].
+Hãy thiết kế database trên Supabase (PostgreSQL):
+1. Danh sách bảng, cột, kiểu dữ liệu, khoá chính, khoá ngoại (trình bày dạng bảng).
+2. Câu lệnh SQL tạo bảng.
+3. Chính sách Row Level Security để mỗi người chỉ xem và sửa dữ liệu của mình.
+4. Đoạn code TypeScript mẫu để đọc và ghi dữ liệu từ Next.js.</pre>
+<button class="copy" type="button">Copy prompt</button>
+</article><article class="card" data-g="san-pham-that" data-search="p22 hướng dẫn đưa dự án lên vercel từng bước lần đầu deploy, muốn có link chia sẻ cho người dùng thật. mình là người mới, có dự án next.js trên máy, dùng supabase. hướng dẫn mình từng bước đưa dự án lên vercel: đẩy code lên github, kết nối vercel, khai báo biến môi trường của supabase, gắn tên miền riêng [tên miền, nếu có]. mỗi bước ghi rõ bấm vào đâu, gõ lệnh gì, và cách kiểm tra bước đó đã thành công. cuối cùng liệt kê 5 lỗi người mới hay gặp và cách sửa.">
+<div class="card-head"><span class="pid">P22</span><h3>Hướng dẫn đưa dự án lên Vercel từng bước</h3></div>
+<p class="when">Lần đầu deploy, muốn có link chia sẻ cho người dùng thật.</p>
+<pre>Mình là người mới, có dự án Next.js trên máy, dùng Supabase. Hướng dẫn mình từng bước đưa dự án lên Vercel: đẩy code lên GitHub, kết nối Vercel, khai báo biến môi trường của Supabase, gắn tên miền riêng [TÊN MIỀN, nếu có]. Mỗi bước ghi rõ bấm vào đâu, gõ lệnh gì, và cách kiểm tra bước đó đã thành công. Cuối cùng liệt kê 5 lỗi người mới hay gặp và cách sửa.</pre>
+<button class="copy" type="button">Copy prompt</button>
+</article><article class="card" data-g="san-pham-that" data-search="p23 giải thích code như giảng viên ai viết code bạn chưa hiểu. đây là cách học nhanh nhất. giải thích đoạn code dưới đây cho một sinh viên năm [số] ngành phần mềm:
+1. đoạn code này làm gì, trong 2 câu.
+2. giải thích từng khối, dùng ví dụ đời thường nếu khái niệm khó.
+3. có chỗ nào chưa tốt (bảo mật, hiệu năng, khó đọc) không, và nên sửa thế nào.
+4. cho mình 2 câu hỏi để tự kiểm tra xem đã hiểu chưa.
+
+[dán code]">
+<div class="card-head"><span class="pid">P23</span><h3>Giải thích code như giảng viên</h3></div>
+<p class="when">AI viết code bạn chưa hiểu. Đây là cách học nhanh nhất.</p>
+<pre>Giải thích đoạn code dưới đây cho một sinh viên năm [SỐ] ngành phần mềm:
+1. Đoạn code này làm gì, trong 2 câu.
+2. Giải thích từng khối, dùng ví dụ đời thường nếu khái niệm khó.
+3. Có chỗ nào chưa tốt (bảo mật, hiệu năng, khó đọc) không, và nên sửa thế nào.
+4. Cho mình 2 câu hỏi để tự kiểm tra xem đã hiểu chưa.
+
+[DÁN CODE]</pre>
+<button class="copy" type="button">Copy prompt</button>
+</article><article class="card" data-g="san-pham-that" data-search="p24 tìm và sửa lỗi (debug) code báo lỗi hoặc chạy sai mà chưa rõ vì sao. code của mình đang gặp lỗi.
+- mong muốn: [điều lẽ ra phải xảy ra]
+- thực tế: [điều đang xảy ra]
+- thông báo lỗi: [dán nguyên văn]
+- mình đã thử: [những gì đã làm]
+
+[dán đoạn code liên quan]
+
+hãy nêu 2–3 nguyên nhân có khả năng nhất, xếp theo xác suất, cách kiểm tra từng nguyên nhân, rồi đưa ra bản sửa cho nguyên nhân có khả năng nhất. giải thích vì sao bản sửa đó đúng.">
+<div class="card-head"><span class="pid">P24</span><h3>Tìm và sửa lỗi (debug)</h3></div>
+<p class="when">Code báo lỗi hoặc chạy sai mà chưa rõ vì sao.</p>
+<pre>Code của mình đang gặp lỗi.
+- Mong muốn: [điều lẽ ra phải xảy ra]
+- Thực tế: [điều đang xảy ra]
+- Thông báo lỗi: [DÁN NGUYÊN VĂN]
+- Mình đã thử: [những gì đã làm]
+
+[DÁN ĐOẠN CODE LIÊN QUAN]
+
+Hãy nêu 2–3 nguyên nhân có khả năng nhất, xếp theo xác suất, cách kiểm tra từng nguyên nhân, rồi đưa ra bản sửa cho nguyên nhân có khả năng nhất. Giải thích vì sao bản sửa đó đúng.</pre>
+<button class="copy" type="button">Copy prompt</button>
+</article></div></section><section class="group" id="tu-dong-hoa" data-g="tu-dong-hoa"><div class="group-head"><span class="gnum">06</span><div><h2>Tự động hoá việc lặp lại</h2><p>Lưu các prompt này vào một Project để dùng lại mỗi tuần.</p></div></div><div class="cards"><article class="card" data-g="tu-dong-hoa" data-search="p25 báo cáo tuần theo mẫu cố định (demo 3) mỗi thứ sáu gửi sếp, khách hàng hoặc nhóm. dưới đây là email, ghi chú họp và cập nhật công việc trong tuần của mình:
+&quot;&quot;&quot;
+[dán dữ liệu trong tuần]
+&quot;&quot;&quot;
+
+viết báo cáo tuần theo đúng 4 mục:
+1. đã xong
+2. đang làm (kèm % tiến độ nếu có)
+3. vướng mắc cần hỗ trợ
+4. kế hoạch tuần sau
+mỗi mục tối đa 5 ý, mỗi ý ghi rõ người phụ trách. văn phong ngắn gọn, chuyên nghiệp. thông tin nào không có trong dữ liệu thì để trống, không tự thêm.">
+<div class="card-head"><span class="pid">P25</span><h3>Báo cáo tuần theo mẫu cố định (Demo 3)</h3></div>
+<p class="when">Mỗi thứ Sáu gửi sếp, khách hàng hoặc nhóm.</p>
+<pre>Dưới đây là email, ghi chú họp và cập nhật công việc trong tuần của mình:
+&quot;&quot;&quot;
+[DÁN DỮ LIỆU TRONG TUẦN]
+&quot;&quot;&quot;
+
+Viết báo cáo tuần theo đúng 4 mục:
+1. Đã xong
+2. Đang làm (kèm % tiến độ nếu có)
+3. Vướng mắc cần hỗ trợ
+4. Kế hoạch tuần sau
+Mỗi mục tối đa 5 ý, mỗi ý ghi rõ người phụ trách. Văn phong ngắn gọn, chuyên nghiệp. Thông tin nào không có trong dữ liệu thì để trống, không tự thêm.</pre>
+<button class="copy" type="button">Copy prompt</button>
+</article><article class="card" data-g="tu-dong-hoa" data-search="p26 tóm tắt cuộc họp thành việc cần làm sau mỗi buổi họp nhóm, họp khách hàng. đây là ghi chú / bản ghi cuộc họp:
+&quot;&quot;&quot;
+[dán ghi chú hoặc transcript]
+&quot;&quot;&quot;
+
+tóm tắt thành:
+- 3 câu tóm tắt nội dung chính.
+- các quyết định đã chốt.
+- bảng việc cần làm: việc | người phụ trách | hạn chót.
+- câu hỏi còn bỏ ngỏ.
+sau đó soạn một tin nhắn ngắn để gửi vào nhóm chat.">
+<div class="card-head"><span class="pid">P26</span><h3>Tóm tắt cuộc họp thành việc cần làm</h3></div>
+<p class="when">Sau mỗi buổi họp nhóm, họp khách hàng.</p>
+<pre>Đây là ghi chú / bản ghi cuộc họp:
+&quot;&quot;&quot;
+[DÁN GHI CHÚ HOẶC TRANSCRIPT]
+&quot;&quot;&quot;
+
+Tóm tắt thành:
+- 3 câu tóm tắt nội dung chính.
+- Các quyết định đã chốt.
+- Bảng việc cần làm: Việc | Người phụ trách | Hạn chót.
+- Câu hỏi còn bỏ ngỏ.
+Sau đó soạn một tin nhắn ngắn để gửi vào nhóm chat.</pre>
+<button class="copy" type="button">Copy prompt</button>
+</article><article class="card" data-g="tu-dong-hoa" data-search="p27 trả lời tin nhắn khách hàng hỏi đi hỏi lại fanpage, zalo bán hàng, email hỗ trợ. bạn là nhân viên chăm sóc khách hàng của [tên doanh nghiệp]. thông tin chuẩn để trả lời:
+- sản phẩm / dịch vụ: [mô tả]
+- giá: [giá]
+- chính sách: [đổi trả, bảo hành, thanh toán]
+- liên hệ: [số điện thoại, link]
+
+soạn câu trả lời cho tin nhắn dưới đây: thân thiện, dưới 80 chữ, xưng &quot;[mình / em / shop]&quot;, kết thúc bằng một câu hỏi để khách trả lời tiếp. nếu khách hỏi điều không có trong thông tin trên, nói sẽ kiểm tra lại, không tự đoán.
+
+tin nhắn của khách: &quot;[dán tin nhắn]&quot;">
+<div class="card-head"><span class="pid">P27</span><h3>Trả lời tin nhắn khách hàng hỏi đi hỏi lại</h3></div>
+<p class="when">Fanpage, Zalo bán hàng, email hỗ trợ.</p>
+<pre>Bạn là nhân viên chăm sóc khách hàng của [TÊN DOANH NGHIỆP]. Thông tin chuẩn để trả lời:
+- Sản phẩm / dịch vụ: [MÔ TẢ]
+- Giá: [GIÁ]
+- Chính sách: [ĐỔI TRẢ, BẢO HÀNH, THANH TOÁN]
+- Liên hệ: [SỐ ĐIỆN THOẠI, LINK]
+
+Soạn câu trả lời cho tin nhắn dưới đây: thân thiện, dưới 80 chữ, xưng &quot;[mình / em / shop]&quot;, kết thúc bằng một câu hỏi để khách trả lời tiếp. Nếu khách hỏi điều không có trong thông tin trên, nói sẽ kiểm tra lại, không tự đoán.
+
+Tin nhắn của khách: &quot;[DÁN TIN NHẮN]&quot;</pre>
+<button class="copy" type="button">Copy prompt</button>
+</article><article class="card" data-g="tu-dong-hoa" data-search="p28 kế hoạch bài đăng mạng xã hội cả tuần fanpage, tiktok, linkedin của bạn hoặc của clb. bạn là content creator cho kênh [tên kênh] về chủ đề [chủ đề], khán giả là [đối tượng].
+lên kế hoạch 7 bài đăng cho tuần tới, trình bày dạng bảng: ngày | dạng bài (ảnh, video ngắn, bài chữ) | tiêu đề thu hút | ý chính | lời kêu gọi hành động.
+sau đó viết hoàn chỉnh bài của ngày thứ hai, dưới 150 chữ, giọng [giọng văn], kèm 3 hashtag.">
+<div class="card-head"><span class="pid">P28</span><h3>Kế hoạch bài đăng mạng xã hội cả tuần</h3></div>
+<p class="when">Fanpage, TikTok, LinkedIn của bạn hoặc của CLB.</p>
+<pre>Bạn là content creator cho kênh [TÊN KÊNH] về chủ đề [CHỦ ĐỀ], khán giả là [ĐỐI TƯỢNG].
+Lên kế hoạch 7 bài đăng cho tuần tới, trình bày dạng bảng: Ngày | Dạng bài (ảnh, video ngắn, bài chữ) | Tiêu đề thu hút | Ý chính | Lời kêu gọi hành động.
+Sau đó viết hoàn chỉnh bài của ngày thứ Hai, dưới 150 chữ, giọng [GIỌNG VĂN], kèm 3 hashtag.</pre>
+<button class="copy" type="button">Copy prompt</button>
+</article><article class="card" data-g="tu-dong-hoa" data-search="p29 form đăng ký tự động vào google sheet và gửi email nhận đăng ký sự kiện, khoá học mà không phải chép tay. bạn là developer google apps script. mình có google form &quot;[tên form]&quot; với các trường: [liệt kê trường]. viết script để:
+1. khi có người gửi form, ghi thêm cột &quot;trạng thái&quot; = &quot;chờ duyệt&quot; trong google sheet.
+2. tạo menu riêng trong sheet có nút &quot;gửi email xác nhận cho người đã duyệt&quot;.
+3. email dùng mẫu: [nội dung email], có tên người nhận, và tick ô &quot;đã gửi&quot; để không gửi trùng.
+kèm hướng dẫn từng bước dán code, cấp quyền và tạo trigger cho người chưa từng dùng apps script.">
+<div class="card-head"><span class="pid">P29</span><h3>Form đăng ký tự động vào Google Sheet và gửi email</h3></div>
+<p class="when">Nhận đăng ký sự kiện, khoá học mà không phải chép tay.</p>
+<pre>Bạn là developer Google Apps Script. Mình có Google Form &quot;[TÊN FORM]&quot; với các trường: [LIỆT KÊ TRƯỜNG]. Viết script để:
+1. Khi có người gửi form, ghi thêm cột &quot;Trạng thái&quot; = &quot;Chờ duyệt&quot; trong Google Sheet.
+2. Tạo menu riêng trong Sheet có nút &quot;Gửi email xác nhận cho người đã duyệt&quot;.
+3. Email dùng mẫu: [NỘI DUNG EMAIL], có tên người nhận, và tick ô &quot;Đã gửi&quot; để không gửi trùng.
+Kèm hướng dẫn từng bước dán code, cấp quyền và tạo trigger cho người chưa từng dùng Apps Script.</pre>
+<button class="copy" type="button">Copy prompt</button>
+</article><article class="card" data-g="tu-dong-hoa" data-search="p30 hướng dẫn cố định cho một project dán vào phần hướng dẫn (instructions) của claude project, chatgpt project hoặc gemini gem. bạn là trợ lý công việc của mình. bối cảnh cố định:
+- mình là [vai trò], làm ở [nơi làm / dự án].
+- người mình hay làm việc cùng: [sếp, khách hàng, nhóm].
+- các việc lặp lại bạn sẽ giúp: [vd: báo cáo tuần, trả lời email khách, tóm tắt họp].
+
+quy tắc luôn áp dụng:
+- trả lời bằng tiếng việt, ngắn gọn, đi thẳng vào việc.
+- không tự bịa số liệu; thiếu thông tin thì hỏi lại.
+- email và báo cáo dùng văn phong [trang trọng / thân thiện].
+- khi mình gõ &quot;bc&quot;, hãy làm báo cáo tuần theo 4 mục: đã xong, đang làm, vướng mắc, kế hoạch tuần sau.">
+<div class="card-head"><span class="pid">P30</span><h3>Hướng dẫn cố định cho một Project</h3></div>
+<p class="when">Dán vào phần hướng dẫn (instructions) của Claude Project, ChatGPT Project hoặc Gemini Gem.</p>
+<pre>Bạn là trợ lý công việc của mình. Bối cảnh cố định:
+- Mình là [VAI TRÒ], làm ở [NƠI LÀM / DỰ ÁN].
+- Người mình hay làm việc cùng: [SẾP, KHÁCH HÀNG, NHÓM].
+- Các việc lặp lại bạn sẽ giúp: [VD: báo cáo tuần, trả lời email khách, tóm tắt họp].
+
+Quy tắc luôn áp dụng:
+- Trả lời bằng tiếng Việt, ngắn gọn, đi thẳng vào việc.
+- Không tự bịa số liệu; thiếu thông tin thì hỏi lại.
+- Email và báo cáo dùng văn phong [trang trọng / thân thiện].
+- Khi mình gõ &quot;BC&quot;, hãy làm báo cáo tuần theo 4 mục: Đã xong, Đang làm, Vướng mắc, Kế hoạch tuần sau.</pre>
+<button class="copy" type="button">Copy prompt</button>
+</article></div></section>
+<p class="empty">Không có prompt nào khớp. Thử từ khoá khác nhé.</p>
+</main>
+<div class="wrap"><footer>
+Workshop “Dùng Claude dựng giao diện, web, app — và để AI làm thay việc lặp lại” · Trần Văn Thuần ·
+<a href="https://www.youtube.com/@AIX_V1_2026">YouTube @AIX_V1_2026</a> ·
+<a href="https://github.com/Tranvanthuan1805">GitHub Tranvanthuan1805</a><br>
+Luôn kiểm tra kết quả AI trước khi dùng. Không dán mật khẩu hay dữ liệu khách hàng vào AI.
+</footer></div>
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  var groups=[].slice.call(document.querySelectorAll('.group'));
+  var search=document.querySelector('.search');
+  var empty=document.querySelector('.empty');
+  var current='all';
+  function apply(){
+    var q=search.value.trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(c){
+      var ok=(current==='all'||c.dataset.g===current)&&(!q||c.dataset.search.indexOf(q)>-1);
+      c.style.display=ok?'':'none'; if(ok) shown++;
+    });
+    groups.forEach(function(g){
+      var any=[].some.call(g.querySelectorAll('.card'),function(c){return c.style.display!=='none';});
+      g.style.display=any?'':'none';
+    });
+    empty.style.display=shown?'none':'block';
+  }
+  search.addEventListener('input',apply);
+  [].forEach.call(document.querySelectorAll('.chip'),function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on'); current=b.dataset.g; apply();
+    });
+  });
+  function fallbackCopy(text){
+    var t=document.createElement('textarea'); t.value=text; document.body.appendChild(t);
+    t.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(t);
+  }
+  cards.forEach(function(c){
+    var btn=c.querySelector('.copy'); var text=c.querySelector('pre').textContent;
+    btn.addEventListener('click',function(){
+      var done=function(){btn.textContent='Đã copy ✓';btn.classList.add('done');
+        setTimeout(function(){btn.textContent='Copy prompt';btn.classList.remove('done');},1600);};
+      if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,function(){fallbackCopy(text);done();});}
+      else{fallbackCopy(text);done();}
+    });
+  });
+})();
+</script>
+</body>
+</html>
